@@ -187,7 +187,7 @@ h3.sub{font-size:clamp(18px,3.4vw,22px);margin:0 0 8px;color:var(--maroon)}
 .card:hover .shot img.on{transform:scale(1.045)}
 .card .meta{display:flex;flex-direction:column;gap:8px;padding:12px 12px 14px;flex:1 1 auto}
 .card .nm{font-size:14px;font-weight:700;line-height:1.45;color:var(--ink);margin:0}
-.card .pr{margin:0;font-size:15px;font-weight:900;color:var(--maroon);letter-spacing:0}
+.card .pr{display:flex;align-items:baseline;gap:4px;flex-wrap:nowrap;margin:0;font-size:15px;font-weight:900;color:var(--maroon);letter-spacing:0;white-space:nowrap}
 .card .pr span{font-size:11.5px;font-weight:700;color:var(--gold);margin-inline-start:2px}
 .card .addbtn{margin-top:auto;width:100%;border:1px solid var(--gold);background:#fff;color:var(--maroon);
   border-radius:999px;padding:9px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
@@ -234,7 +234,12 @@ h3.sub{font-size:clamp(18px,3.4vw,22px);margin:0 0 8px;color:var(--maroon)}
 .facts .lbl{color:#cbb28d;font-size:14px}
 .facts .val{font-weight:700;color:#fff}
 .facts .val.ltr{direction:ltr;unicode-bidi:isolate}
-.contact-panel .cta-row{position:relative}
+.contact-panel .cta-row{position:relative;margin-top:18px}
+.cp-note{font-size:13.5px;margin:16px 0 0;position:relative}
+@media (min-width:820px){
+  .contact-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .contact-panel .facts{margin-top:0}
+}
 
 /* ---------- فوتر ---------- */
 footer.site{background:var(--maroon-3);color:#e6d3b6;padding:46px 0 28px;margin-top:12px}
@@ -322,8 +327,14 @@ footer.site ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px}
   .card,.why-card,.cart,.cart-bd{transition:none;animation:none}
   .card:hover{transform:none}
 }
-@media (max-width:560px){
+@media (max-width:700px){
+  :root{--navh:100px}
+  .nav-in{flex-wrap:wrap;height:auto;padding:8px 14px;row-gap:0}
+  .navlinks{order:3;flex:1 0 100%;padding:0 0 6px}
+  .navcart{margin-inline-start:auto}
   .navcta{display:none}
+}
+@media (max-width:560px){
   section{padding:44px 0}
   .hero{padding:20px 0 8px}
   .hero-media .frame{inset:10px}
@@ -485,7 +496,7 @@ footer.site ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px}
       <section class="block" id="mfgBlock" aria-labelledby="mfgH">
         <h3 class="sub" id="mfgH">ثانيًا: زيوت عطرية خام للتصنيع</h3>
         <p class="hint">تتستخدم في الصابون بكل أنواعه، والمنظفات، ومستحضرات التجميل، ومعطرات الجو.</p>
-        <p class="pricenote">سعر الكيلو بيقل مع الكمية: <bdi dir="ltr">1-6</bdi> / <bdi dir="ltr">7-12</bdi> / <bdi dir="ltr">13-18</bdi> / <bdi dir="ltr">19-25</bdi> كجم — دوس على أي زيت تشوف سعر كل فئة.</p>
+        <p class="pricenote">سعر الكيلو بيقل مع الكمية: <bdi dir="ltr">1-6 / 7-12 / 13-18 / 19-25</bdi> كجم — دوس على أي زيت تشوف سعر كل فئة.</p>
         <div class="mfg-cta"><a class="btn btn-primary" href="https://wa.me/201091169831">اطلب زيوت التصنيع على واتساب</a></div>
         <div class="oils" id="mfg"></div>
         <p class="hint small">الزيوت دي خام ومركزة ومخصصة للتصنيع، مش للاستخدام المباشر على الجسم. الأصناف اللي جنبها «—» بنأكد سعرها على واتساب.</p>
@@ -519,9 +530,12 @@ footer.site ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px}
   <section id="contact">
     <div class="wrap">
       <div class="contact-panel reveal">
-        <p class="kicker">اطلب أو اسأل</p>
-        <h2>الطلب والاستفسار على واتساب</h2>
-        <p>ابعتلنا نوع التصنيع بتاعك والريحة اللي بتدور عليها، ونرد عليك بالكود والعينة.</p>
+        <div class="cp-main">
+          <p class="kicker">اطلب أو اسأل</p>
+          <h2>الطلب والاستفسار على واتساب</h2>
+          <p>ابعتلنا نوع التصنيع بتاعك والريحة اللي بتدور عليها، ونرد عليك بالكود والعينة.</p>
+        </div>
+        <div class="cp-side">
         <ul class="facts">
           <li><span class="lbl">واتساب</span><span class="val ltr">01091169831</span></li>
           <li><span class="lbl">الطلبات</span><span class="val">جملة وقطاعي</span></li>
@@ -530,7 +544,8 @@ footer.site ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14px}
         <div class="cta-row">
           <a class="btn btn-gold" href="https://wa.me/201091169831">اطلب على واتساب</a>
         </div>
-        <p style="margin:18px 0 0;font-size:13.5px">الأسعار والكميات وطريقة التسليم بنتفق عليها على واتساب، عشان كل كمية ليها حسابها.</p>
+        <p class="cp-note">الأسعار والكميات وطريقة التسليم بنتفق عليها على واتساب، عشان كل كمية ليها حسابها.</p>
+        </div>
       </div>
     </div>
   </section>
