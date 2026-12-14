@@ -358,7 +358,7 @@ function cardHTML(oil){
   return '<article class="card"><div class="shot">'
     + '<img loading="lazy" src="products/' + oil.code + '.jpg" alt="زيت ' + oil.name + '" onload="this.classList.add(&#39;on&#39;)" onerror="this.remove()">'
     + '</div><div class="meta"><span class="nm">' + oil.name + '</span>'
-    + (PRICES[oil.code] ? '<span class="pr">' + PRICES[oil.code] + ' ج.م</span>' : '')
+    + (PRICES[oil.code] ? '<span class="pr">' + PRICES[oil.code] + ' ج.م / كجم</span>' : '')
     + '<button type="button" class="addbtn" data-add="d" data-code="' + oil.code + '">أضف للطلب</button>'
     + '</div></article>';
 }
@@ -446,14 +446,8 @@ function orderMessage(){
   lines.push('————————');
   cart.forEach(function(it, idx){
     lines.push((idx + 1) + ') ' + it.name + ' — ' + (it.code ? 'كود ' + it.code : 'زيت تصنيع')
-      + ' — الكمية: ' + it.qty + (it.price ? ' — السعر: ' + it.price + ' ج.م' : ''));
+      + ' — الكمية: ' + it.qty + (it.price ? ' — السعر: ' + it.price + ' ج.م / كجم' : ''));
   });
-  const priced = cart.every(function(i){ return i.price > 0; });
-  if (priced && cart.length){
-    const total = cart.reduce(function(s, i){ return s + i.price * i.qty; }, 0);
-    lines.push('————————');
-    lines.push('الإجمالي: ' + total + ' ج.م');
-  }
   return lines.join('\n');
 }
 
@@ -465,7 +459,7 @@ function paintCart(){
   cartList.innerHTML = cart.map(function(it){
     return '<li class="ci"><div class="ci-t"><span class="ci-n">' + it.name + '</span>'
       + '<span class="ci-c">' + (it.code ? it.code : 'زيت تصنيع') + '</span>'
-      + (it.price ? '<span class="ci-p">' + it.price + ' ج.م</span>' : '') + '</div>'
+      + (it.price ? '<span class="ci-p">' + it.price + ' ج.م / كجم</span>' : '') + '</div>'
       + '<div class="ci-q">'
       + '<button type="button" data-act="minus" data-id="' + it.id + '" aria-label="قلل الكمية">−</button>'
       + '<b>' + it.qty + '</b>'
