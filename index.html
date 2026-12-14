@@ -178,6 +178,10 @@ footer.site .small{font-size:12px;color:#c9b393}
 .cart-note{padding:0 14px 20px;font-size:12px;color:var(--ink-2);margin:0}
 @media (max-width:520px){.cart{width:100%}.cartbar{inset-inline-end:12px;bottom:12px}}
 
+
+.card .pr{display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.ci-p{display:block;font-size:11.5px;color:var(--gold);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.cart-total{padding:0 14px 6px;font-size:13.5px;font-weight:700;color:var(--maroon);text-align:left;direction:rtl}
 </style>
 </head>
 <body>
@@ -348,10 +352,13 @@ const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const more = document.getElementById('more');
 
+const PRICES = {"V130261122": 7870, "V130261159": 6252, "V130261225": 4130, "V130261226": 4060, "V130261167": 3920, "V130261148": 2650, "V130261143": 3430, "V130261175": 6400, "V130261133": 6660, "V130261150": 3710, "V130261164": 8330, "V130261130": 2400, "V130261111": 3880, "V130261205": 3850, "V130261112": 3800};
+
 function cardHTML(oil){
   return '<article class="card"><div class="shot">'
     + '<img loading="lazy" src="products/' + oil.code + '.jpg" alt="زيت ' + oil.name + '" onload="this.classList.add(&#39;on&#39;)" onerror="this.remove()">'
-    + '</div><div class="meta"><span class="nm">' + oil.name + '</span><span class="cd">' + oil.code + '</span>'
+    + '</div><div class="meta"><span class="nm">' + oil.name + '</span>'
+    + (PRICES[oil.code] ? '<span class="pr">' + PRICES[oil.code] + ' ج.م</span>' : '')
     + '<button type="button" class="addbtn" data-add="d" data-code="' + oil.code + '">أضف للطلب</button>'
     + '</div></article>';
 }
@@ -412,7 +419,8 @@ function totalQty(){ return cart.reduce(function(s, i){ return s + i.qty; }, 0);
 
 function addItem(id, name, code){
   const found = cart.find(function(i){ return i.id === id; });
-  if (found) { found.qty += 1; } else { cart.push({ id: id, name: name, code: code || '', qty: 1 }); }
+  if (found) { found.qty += 1; }
+  else { cart.push({ id: id, name: name, code: code || '', qty: 1, price: (code && PRICES[code]) || 0 }); }
   saveCart(); paintCart();
   cartBar.classList.add('bump');
   setTimeout(function(){ cartBar.classList.remove('bump'); }, 180);
@@ -437,8 +445,15 @@ function orderMessage(){
   lines.push('عدد الأصناف: ' + totalQty());
   lines.push('————————');
   cart.forEach(function(it, idx){
-    lines.push((idx + 1) + ') ' + it.name + ' — ' + (it.code ? 'كود ' + it.code : 'زيت تصنيع') + ' — الكمية: ' + it.qty);
+    lines.push((idx + 1) + ') ' + it.name + ' — ' + (it.code ? 'كود ' + it.code : 'زيت تصنيع')
+      + ' — الكمية: ' + it.qty + (it.price ? ' — السعر: ' + it.price + ' ج.م' : ''));
   });
+  const priced = cart.every(function(i){ return i.price > 0; });
+  if (priced && cart.length){
+    const total = cart.reduce(function(s, i){ return s + i.price * i.qty; }, 0);
+    lines.push('————————');
+    lines.push('الإجمالي: ' + total + ' ج.م');
+  }
   return lines.join('\n');
 }
 
@@ -449,7 +464,8 @@ function paintCart(){
   cartEmpty.hidden = cart.length !== 0;
   cartList.innerHTML = cart.map(function(it){
     return '<li class="ci"><div class="ci-t"><span class="ci-n">' + it.name + '</span>'
-      + '<span class="ci-c">' + (it.code ? it.code : 'زيت تصنيع') + '</span></div>'
+      + '<span class="ci-c">' + (it.code ? it.code : 'زيت تصنيع') + '</span>'
+      + (it.price ? '<span class="ci-p">' + it.price + ' ج.م</span>' : '') + '</div>'
       + '<div class="ci-q">'
       + '<button type="button" data-act="minus" data-id="' + it.id + '" aria-label="قلل الكمية">−</button>'
       + '<b>' + it.qty + '</b>'
